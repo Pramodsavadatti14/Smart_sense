@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart HAR | Devices</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+  background: linear-gradient(135deg, #eef2f7, #f7f9fc, #ffffff);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.card{
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.12);
+}
+
+.table thead{
+  background: #212529;
+  color: #fff;
+}
+
+.badge{
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.btn-action{
+  min-width: 90px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+  <div class="card p-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="mb-0">📡 Registered Devices</h4>
+      <a href="/" class="btn btn-outline-secondary btn-sm">⬅ Back</a>
+    </div>
+
+    <table class="table table-hover align-middle mt-3">
+      <thead>
+        <tr>
+          <th>Device IP</th>
+          <th>Status</th>
+          <th class="text-center">Action</th>
+        </tr>
+      </thead>
+      <tbody id="devTable"></tbody>
+    </table>
+
+  </div>
+
+</div>
+
+<script>
+async function loadDevices(){
+  const res = await fetch("/devices/list");
+  const devices = await res.json();
+
+  const tbody = document.getElementById("devTable");
+  tbody.innerHTML = "";
+
+  devices.forEach(d => {
+
+    const statusBadge = d.enabled
+      ? `<span class="badge bg-success">ENABLED</span>`
+      : `<span class="badge bg-secondary">DISABLED</span>`;
+
+    const actionBtn = d.enabled
+      ? `<button class="btn btn-sm btn-danger btn-action"
+           onclick="disableDevice('${d.device_ip}')">
+           Disable
+         </button>`
+      : `<button class="btn btn-sm btn-success btn-action"
+           onclick="enableDevice('${d.device_ip}')">
+           Enable
+         </button>`;
+
+    tbody.innerHTML += `
+      <tr>
+        <td>${d.device_ip}</td>
+        <td>${statusBadge}</td>
+        <td class="text-center">${actionBtn}</td>
+      </tr>
+    `;
+  });
+}
+
+// ---------- ENABLE DEVICE ----------
+async function enableDevice(device_ip){
+  const formData = new FormData();
+  formData.append("device_ip", device_ip);
+
+  const res = await fetch("/devices/add", {
+    method: "POST",
+    body: formData
+  });
+
+  const out = await res.json();
+  if(out.ok){
+    loadDevices();
+  }
+}
+
+// ---------- DISABLE DEVICE ----------
+async function disableDevice(device_ip){
+  const formData = new FormData();
+  formData.append("device_ip", device_ip);
+
+  const res = await fetch("/devices/remove", {
+    method: "POST",
+    body: formData
+  });
+
+  const out = await res.json();
+  if(out.ok){
+    loadDevices();
+  }
+}
+
+// initial load
+loadDevices();
+</script>
+
+</body>
+</html>

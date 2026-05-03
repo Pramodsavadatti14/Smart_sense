@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart HAR | Live Monitoring</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="/static/css/dashboard.css" rel="stylesheet">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body class="bg-app">
+
+<!-- ================= TOP NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark glass-nav px-4">
+  <span class="navbar-brand fw-bold fs-4">🧠 Smart HAR</span>
+
+  <div class="ms-auto d-flex gap-2">
+    <a href="/register" class="btn btn-sm btn-outline-light">Register User</a>
+    <a href="/devices" class="btn btn-sm btn-outline-warning">Devices</a>
+    <a href="/logout" class="btn btn-sm btn-danger">Logout</a>
+  </div>
+</nav>
+
+<!-- ================= USER SELECT ================= -->
+<div class="container mt-4">
+  <div class="row justify-content-center">
+  <div class="col-md-5 d-flex gap-2">
+    <select id="userSelect" class="form-select form-select-lg">
+      <option value="">👤 Select User</option>
+    </select>
+
+    <button id="enableSoundBtn"
+            class="btn btn-outline-light">
+      🔊 Enable Alerts
+    </button>
+  </div>
+</div>
+</div>
+
+
+<!-- ================= MAIN DASHBOARD ================= -->
+<div class="container mt-4">
+
+  <div class="row g-4">
+
+    <!-- ===== LEFT PROFILE CARD ===== -->
+    <div class="col-md-4">
+      <div class="card glass-card text-center p-4 h-100">
+
+        <img id="personImage"
+             src="/static/images/users/default.png"
+             class="profile-img mb-3">
+
+        <h4 id="personName" class="fw-bold mb-2">No user selected</h4>
+
+        <span id="deviceStatus" class="badge status-badge bg-danger">
+          DISCONNECTED
+        </span>
+
+        <div id="warningBox" class="alert d-none mt-3"></div>
+
+      </div>
+    </div>
+
+    <!-- ===== RIGHT DATA AREA ===== -->
+    <div class="col-md-8">
+
+      <!-- ACTIVITY CARD -->
+      <div class="card glass-card p-4 mb-4">
+        <h6 class="text-muted">Current Activity</h6>
+        <h1 id="activityLabel" class="activity-text">—</h1>
+      </div>
+
+      <!-- SENSOR CARD -->
+      <div class="card glass-card p-4">
+        <h6 class="text-muted mb-3">Live Sensor Data</h6>
+
+        <div class="row text-center">
+          <div class="col-4">
+            <div class="sensor-box">
+              <small>Roll</small>
+              <div id="roll" class="sensor-value">--</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="sensor-box">
+              <small>Pitch</small>
+              <div id="pitch" class="sensor-value">--</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="sensor-box">
+              <small>Yaw</small>
+              <div id="yaw" class="sensor-value">--</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sensor-box mt-3">
+          <small>Acceleration (X, Y, Z)</small>
+          <div id="acc" class="sensor-value">--</div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== EVENT HISTORY ===== -->
+  <div class="card glass-card p-4 mt-4">
+    <h6 class="text-muted mb-3">Event History</h6>
+    <div id="eventHistory" class="event-history"></div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>
